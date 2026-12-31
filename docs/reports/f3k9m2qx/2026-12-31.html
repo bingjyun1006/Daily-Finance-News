@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>金融早報 2026年12月31日</title>
+  <style>
+    :root {
+      --bg:         #0d1117;
+      --surface:    #161b22;
+      --surface2:   #1c2128;
+      --border:     #30363d;
+      --border2:    #21262d;
+      --text:       #e6edf3;
+      --text-sub:   #adbac7;
+      --text-dim:   #768390;
+      --blue:       #58a6ff;
+      --blue-link:  #658DC6;
+      --blue-dim:   #1f4a8a;
+      --green:      #56d364;
+      --green-dim:  #1a4731;
+      --red:        #ff7b72;
+      --amber:      #e3b341;
+      --purple:     #d2a8ff;
+      --teal:       #39d353;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Segoe UI', sans-serif;
+      max-width: 780px; margin: 0 auto; padding: 16px;
+      background: var(--bg); color: var(--text);
+      font-size: 18px; line-height: 1.55;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #161b22 0%, #0d1117 60%, #111827 100%);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--blue);
+      padding: 22px 26px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      position: relative; overflow: hidden;
+    }
+    .header::before {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at top right, rgba(88,166,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .header-brand h1 { font-size: 1.25em; font-weight: 700; letter-spacing: 0.04em; color: var(--text); }
+    .header-brand .meta { color: var(--text-sub); font-size: 0.75em; margin-top: 3px; }
+    .header-badge {
+      background: var(--blue-dim); color: var(--blue);
+      font-size: 0.68em; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border: 1px solid rgba(88,166,255,0.3); white-space: nowrap;
+    }
+    .quote-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border2); }
+    .quote-en { font-size: 1.05em; font-weight: 500; color: var(--text); line-height: 1.45; font-style: italic; }
+    .quote-zh { font-size: 0.78em; color: var(--text-sub); margin-top: 4px; }
+    .quote-source { font-size: 0.72em; color: var(--text-dim); margin-top: 3px; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 0.9em; font-weight: 700; color: var(--text-sub);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
+    }
+    .section-title::before {
+      content: ''; display: inline-block; width: 3px; height: 12px;
+      background: var(--blue); border-radius: 2px; flex-shrink: 0;
+    }
+    .section-title.green::before  { background: var(--green); }
+    .section-title.amber::before  { background: var(--amber); }
+    .section-title.purple::before { background: var(--purple); }
+    .section-title.teal::before   { background: var(--teal); }
+
+    /* ── INNER LAYOUT HELPERS ── */
+    .inner-divider { border-top: 1px solid var(--border2); margin: 12px 0 10px; }
+    .inner-header {
+      font-size: 0.72em; font-weight: 700; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+
+    /* ── NARRATIVE ── */
+    .narrative-summary {
+      font-size: 0.9em; font-weight: 600; color: var(--amber);
+      margin-bottom: 10px; line-height: 1.5;
+    }
+    .narrative-row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; }
+    .narrative-label {
+      font-size: 0.72em; font-weight: 700; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      min-width: 58px; flex-shrink: 0; padding-top: 2px;
+    }
+    .narrative-body { font-size: 0.86em; color: var(--text); line-height: 1.6; }
+
+    /* ── HIGHLIGHTS ── */
+    .highlight {
+      padding: 6px 0; border-bottom: 1px solid var(--border2);
+      font-size: 0.86em; line-height: 1.55; color: var(--text);
+      display: flex; gap: 8px;
+    }
+    .highlight:last-child { border-bottom: none; }
+    .highlight::before { content: "▸"; color: var(--blue); flex-shrink: 0; margin-top: 1px; }
+
+    /* ── MARKET TABLE ── */
+    .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .market-group-title {
+      font-size: 0.82em; font-weight: 600; color: var(--text-sub);
+      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--border2); font-size: 0.82em; }
+    th { font-weight: 600; color: var(--text-dim); font-size: 0.7em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .up  { color: var(--green); font-weight: 600; }
+    .dn  { color: var(--red);   font-weight: 600; }
+    .na  { color: var(--text-dim); }
+    td:first-child { color: var(--text); }
+
+    /* ── MOVERS 3-COL ── */
+    .movers-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .movers-col-title {
+      font-size: 0.76em; font-weight: 700; margin-bottom: 7px;
+      padding-bottom: 5px; border-bottom: 1px solid var(--border);
+    }
+    .movers-sub {
+      font-size: 0.7em; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-dim); margin: 8px 0 4px;
+    }
+    .mover-item { padding: 4px 0; border-bottom: 1px solid var(--border2); }
+    .mover-item:last-child { border-bottom: none; }
+    .mover-row { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+    .mover-name { font-weight: 600; font-size: 0.78em; color: var(--text); }
+    .mover-cn   { font-size: 0.72em; color: var(--text-dim); }
+    .mover-pct  { font-weight: 700; font-size: 0.8em; margin-left: auto; }
+    .mover-news { font-size: 0.72em; color: var(--text-sub); margin-top: 2px; }
+    .mover-news a { color: var(--blue-link); text-decoration: underline; text-decoration-color: rgba(101,141,198,0.3); }
+    .mover-news a:hover { text-decoration-color: var(--blue-link); }
+
+    /* ── NEWS ── */
+    .news-item { padding: 7px 0; border-bottom: 1px solid var(--border2); }
+    .news-item:last-child { border-bottom: none; }
+    .news-meta { font-size: 0.7em; color: var(--text-dim); margin-bottom: 2px; }
+    .news-item a { color: var(--blue-link); text-decoration: underline; text-decoration-color: rgba(101,141,198,0.3); font-size: 0.84em; line-height: 1.45; }
+    .news-item a:hover { text-decoration-color: var(--blue-link); opacity: 0.9; }
+    .tag {
+      display: inline-block; padding: 1px 7px; border-radius: 4px;
+      font-size: 0.68em; font-weight: 600; margin-left: 6px; vertical-align: middle;
+      border: 1px solid transparent;
+    }
+    .tag-tw { background: rgba(86,211,100,0.12);  color: var(--green);  border-color: rgba(86,211,100,0.25); }
+    .tag-us { background: rgba(210,168,255,0.12); color: var(--purple); border-color: rgba(210,168,255,0.25); }
+
+    /* ── INDUSTRY ── */
+    .industry-grid { columns: 2; column-gap: 14px; }
+    .industry-grid > div { break-inside: avoid; margin-bottom: 14px; }
+    .industry-name { font-weight: 700; font-size: 0.88em; color: var(--text-sub); margin-bottom: 5px; }
+
+    /* ── HOT STOCKS / RADAR ── */
+    .hot-stock { padding: 9px 0; border-bottom: 1px solid var(--border2); }
+    .hot-stock:last-child { border-bottom: none; }
+    .hot-company { font-weight: 700; font-size: 0.88em; color: var(--amber); }
+    .hot-reason  { color: var(--text-sub); font-size: 0.82em; margin: 3px 0 5px; }
+    .hot-news a  { color: var(--blue-link); font-size: 0.82em; text-decoration: underline; text-decoration-color: rgba(101,141,198,0.3); }
+    .hot-news a:hover { text-decoration-color: var(--blue-link); }
+    .hot-news-row { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
+    .hot-news-arrow { color: var(--text-dim); font-size: 0.75em; flex-shrink: 0; }
+
+    .radar-item { padding: 8px 0; border-bottom: 1px solid var(--border2); }
+    .radar-item:last-child { border-bottom: none; }
+    .radar-company { font-weight: 700; font-size: 0.88em; color: var(--blue); }
+    .radar-reason { color: var(--text-sub); font-size: 0.82em; margin: 3px 0 2px; }
+    .radar-basis  { font-size: 0.75em; color: var(--text-dim); }
+
+    /* ── CALENDAR ── */
+    .cal-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 0; border-bottom: 1px solid var(--border2); font-size: 0.82em;
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-date { color: var(--text-dim); min-width: 78px; font-size: 0.88em; flex-shrink: 0; }
+    .cal-name { color: var(--text); flex: 1; }
+    .cal-badge {
+      font-size: 0.7em; font-weight: 700; padding: 1px 6px;
+      border-radius: 3px; white-space: nowrap; flex-shrink: 0;
+    }
+    .cal-high   { background: rgba(255,123,114,0.15); color: var(--red); }
+    .cal-medium { background: rgba(227,179,65,0.15);  color: var(--amber); }
+    .cal-timing { font-size: 0.75em; color: var(--text-dim); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center; color: var(--text-dim);
+      font-size: 0.7em; margin-top: 18px; padding-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <h1>金融早報</h1>
+      <div class="meta">2026年12月31日 &nbsp;·&nbsp; 台股開盤前速覽</div>
+    </div>
+    <div class="header-badge">Daily Brief</div>
+  </div>
+  
+  
+  <div class="quote-block">
+    <div class="quote-en">"In any moment of decision, the best thing you can do is the right thing, the next best thing is the wrong thing, and the worst thing you can do is nothing."</div>
+    <div class="quote-zh">在任何決策時刻，最好的做法是做正確的事，次好的是做錯誤的事，最壞的是什麼都不做。</div>
+    <div class="quote-source">— Theodore Roosevelt</div>
+  </div>
+  
+</div>
+
+<!-- 今日市場解析 -->
+
+
+<div class="card" style="border-left: 3px solid var(--amber);">
+  <div class="section-title amber">今日市場解析</div>
+  
+    
+    <div class="narrative-summary">AI 安全危機與聯準會鷹派轉向雙重衝擊，台股量縮築底、美股連三黑</div>
+    
+    
+    <div style="margin-bottom: 4px;">
+      
+      <div class="narrative-row">
+        <span class="narrative-label">台股</span>
+        <span class="narrative-body">加權指數持平於 38,774，量能縮至 4584 億元創年度次低，外資終結連四買超，法人認為正在量縮築底。</span>
+      </div>
+      
+      <div class="narrative-row">
+        <span class="narrative-label">美股</span>
+        <span class="narrative-body">S&P 500、NASDAQ、道瓊連三黑跌幅逾 0.8%，Fed 會議紀錄釋出鷹派信號支持 2027 年更積極升息預期。</span>
+      </div>
+      
+      <div class="narrative-row">
+        <span class="narrative-label">總經</span>
+        <span class="narrative-body">美債 10Y 殖利率升至 5.06% 創 2001 年來新高，VIX 急升 8.17 至 16.82，聯準會政策轉向製造市場震盪。</span>
+      </div>
+      
+      <div class="narrative-row">
+        <span class="narrative-label">今日關注</span>
+        <span class="narrative-body">Google Gemini 被駭引發全球 AI 安全危機，台灣資安股大漲；台積電傳遭勒索軟體盯上，半導體國安議題升溫。</span>
+      </div>
+      
+    </div>
+    
+  
+  
+  <div class="inner-divider"></div>
+  <div class="inner-header">重點速覽</div>
+  
+  <div class="highlight">Google Gemini AI 程式碼遭駭客竊取，全球 AI 廠商信任危機浮現，台系資安相關概念股全面走強</div>
+  
+  <div class="highlight">Fed 會議紀錄曝光支持更積極升息立場，美債 10Y 殖利率突破 5% 創 2001 年來首次，聯準會態度逆轉衝擊股市</div>
+  
+  <div class="highlight">台股量能縮至 4584 億元創年度次低，外資終結連四買超，法人認為量縮築底徵兆</div>
+  
+  <div class="highlight">亞馬遜算力漲價約 10%，台達電、良維等 AI 協力廠迎商機；SK 海力士砸 69 億美元採購艾司摩爾設備</div>
+  
+  <div class="highlight">台灣半導體政策升溫：張善政籲制定《晶片國安法》，美中晶片禁令恐波及台灣供應鏈</div>
+  
+  
+</div>
+
+
+<!-- 市場速覽 -->
+<div class="card">
+  <div class="section-title">市場速覽</div>
+  <div class="market-grid">
+    
+    <div>
+      <div class="market-group-title">大盤</div>
+      <table>
+        <tr><th>指標</th><th>數值</th><th>漲跌</th></tr>
+        
+        
+        <tr>
+          <td>台灣加權</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            38774.44
+          </td>
+          <td>
+            
+              <span class="up">
+                +0.0%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>元大台灣50</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            nan
+          </td>
+          <td>
+            
+              <span class="dn">
+                nan%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>S&P 500</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            7331.44
+          </td>
+          <td>
+            
+              <span class="dn">
+                -0.84%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>NASDAQ</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            24729.82
+          </td>
+          <td>
+            
+              <span class="dn">
+                -0.83%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>道瓊</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            49962.51
+          </td>
+          <td>
+            
+              <span class="dn">
+                -0.98%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>費半(SOX)</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            9491.35
+          </td>
+          <td>
+            
+              <span class="dn">
+                -1.49%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>恒生</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            22496.09
+          </td>
+          <td>
+            
+              <span class="up">
+                +0.0%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>日經225</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            60755.81
+          </td>
+          <td>
+            
+              <span class="up">
+                +0.0%
+              </span>
+            
+          </td>
+        </tr>
+        
+      </table>
+    </div>
+    
+    <div>
+      <div class="market-group-title">總經</div>
+      <table>
+        <tr><th>指標</th><th>數值</th><th>漲跌</th></tr>
+        
+        
+        <tr>
+          <td>10Y美債</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            5.06
+          </td>
+          <td>
+            
+              <span class="dn">
+                -0.2%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>美元指數</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            106.98
+          </td>
+          <td>
+            
+              <span class="up">
+                +0.16%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>台幣匯率</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            33.07
+          </td>
+          <td>
+            
+              <span class="up">
+                +0.18%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>VIX</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            16.82
+          </td>
+          <td>
+            
+              <span class="up">
+                +8.17%
+              </span>
+            
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>黃金</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            <span class="na">—</span>
+          </td>
+          <td>
+            <span class="na">—</span>
+          </td>
+        </tr>
+        
+        
+        <tr>
+          <td>原油</td>
+          <td style="color:var(--text); font-variant-numeric: tabular-nums;">
+            <span class="na">—</span>
+          </td>
+          <td>
+            <span class="na">—</span>
+          </td>
+        </tr>
+        
+      </table>
+    </div>
+    
+  </div>
+
+  
+  <div class="inner-divider"></div>
+  <div class="inner-header">昨日強弱勢</div>
+  <div class="movers-3col">
+
+    <!-- 台股漲幅 -->
+    <div>
+      <div class="movers-col-title" style="color:var(--green)">🇹🇼 台股 ▲</div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">聯陽</span>
+          <span class="mover-cn">3014</span>
+          <span class="mover-pct up">+10.0%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://money.udn.com/money/story/5612/9971916" target="_blank">Google 遭駭 AI 廠陷信任危機 台系相關概念股全面走…</a></div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">精誠</span>
+          <span class="mover-cn">6214</span>
+          <span class="mover-pct up">+9.98%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">泰福-KY</span>
+          <span class="mover-cn">6541</span>
+          <span class="mover-pct up">+9.96%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">資拓宏宇</span>
+          <span class="mover-cn">6614</span>
+          <span class="mover-pct up">+9.95%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">三商電</span>
+          <span class="mover-cn">2427</span>
+          <span class="mover-pct up">+9.95%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">GOGOLOOK</span>
+          <span class="mover-cn">6902</span>
+          <span class="mover-pct up">+9.94%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">敦陽科</span>
+          <span class="mover-cn">2480</span>
+          <span class="mover-pct up">+9.93%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">中華資安</span>
+          <span class="mover-cn">7765</span>
+          <span class="mover-pct up">+9.9%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://money.udn.com/money/story/5612/9971919" target="_blank">AI 大廠後院失火 民眾三招自保 把漏洞補起來…</a></div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">廣豐</span>
+          <span class="mover-cn">1416</span>
+          <span class="mover-pct up">+9.82%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">惠特</span>
+          <span class="mover-cn">6706</span>
+          <span class="mover-pct up">+9.8%</span>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    <!-- 台股跌幅 -->
+    <div>
+      <div class="movers-col-title" style="color:var(--red)">🇹🇼 台股 ▼</div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">來億-KY</span>
+          <span class="mover-cn">6890</span>
+          <span class="mover-pct dn">-10.0%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">佳大</span>
+          <span class="mover-cn">2033</span>
+          <span class="mover-pct dn">-7.8%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">楠梓電</span>
+          <span class="mover-cn">2316</span>
+          <span class="mover-pct dn">-7.47%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://money.udn.com/money/story/5612/9971918" target="_blank">華強北記憶體報價跳水 南亞科、華邦電、威剛等後市承壓…</a></div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">信邦</span>
+          <span class="mover-cn">3023</span>
+          <span class="mover-pct dn">-7.11%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">宇隆</span>
+          <span class="mover-cn">2233</span>
+          <span class="mover-pct dn">-6.61%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">昇貿</span>
+          <span class="mover-cn">3305</span>
+          <span class="mover-pct dn">-5.48%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">瀚荃</span>
+          <span class="mover-cn">8103</span>
+          <span class="mover-pct dn">-4.88%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">文曄</span>
+          <span class="mover-cn">3036</span>
+          <span class="mover-pct dn">-4.83%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">天二科技</span>
+          <span class="mover-cn">6834</span>
+          <span class="mover-pct dn">-4.1%</span>
+        </div>
+        
+      </div>
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">台汽電</span>
+          <span class="mover-cn">8926</span>
+          <span class="mover-pct dn">-4.07%</span>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    <!-- 美股 -->
+    <div>
+      <div class="movers-col-title" style="color:var(--purple)">🇺🇸 美股</div>
+      
+      <div class="movers-sub up">▲ 漲幅</div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">NET</span>
+          <span class="mover-cn">Cloudflare</span>
+          <span class="mover-pct up">+4.9%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank">Cybersecurity stocks look pois…</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">DDOG</span>
+          <span class="mover-cn">Datadog</span>
+          <span class="mover-pct up">+3.79%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank">Cybersecurity stocks look pois…</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">ZS</span>
+          <span class="mover-cn">Zscaler</span>
+          <span class="mover-pct up">+3.64%</span>
+        </div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">CRWD</span>
+          <span class="mover-cn">CrowdStrike</span>
+          <span class="mover-pct up">+3.41%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank">Cybersecurity stocks look pois…</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">PLTR</span>
+          <span class="mover-cn">帕蘭泰爾</span>
+          <span class="mover-pct up">+2.11%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories" target="_blank">Palantir deepens U.S. defense …</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="movers-sub dn" style="margin-top:8px;">▼ 跌幅</div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">LRCX</span>
+          <span class="mover-cn">科林研發</span>
+          <span class="mover-pct dn">-2.97%</span>
+        </div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">NKE</span>
+          <span class="mover-cn">耐吉</span>
+          <span class="mover-pct dn">-2.84%</span>
+        </div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">NVDA</span>
+          <span class="mover-cn">輝達</span>
+          <span class="mover-pct dn">-2.46%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://money.udn.com/money/story/5612/9971946" target="_blank">挑戰 AI 一哥地位 Google TPU 明年投片量追平輝…</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">META</span>
+          <span class="mover-cn">Meta臉書</span>
+          <span class="mover-pct dn">-2.34%</span>
+        </div>
+        
+        <div class="mover-news">↳ <a href="https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss" target="_blank">Meta AI boss apologises for us…</a></div>
+        
+      </div>
+      
+      
+      
+      <div class="mover-item">
+        <div class="mover-row">
+          <span class="mover-name">AMAT</span>
+          <span class="mover-cn">應材</span>
+          <span class="mover-pct dn">-2.32%</span>
+        </div>
+        
+      </div>
+      
+      
+    </div>
+
+  </div>
+  
+</div>
+
+<!-- 台股新聞 -->
+
+
+<div class="card">
+  <div class="section-title green">台股動態</div>
+  
+  <div class="inner-header">市場動態</div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[經濟日報 · 00:12]</div>
+    
+    <a href="https://money.udn.com/money/story/5612/9972252" target="_blank">美股收黑台指期夜盤挫720點　法人：台股震盪築底</a>
+    <span class="tag tag-tw">台股指數</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[Yahoo股市 · 05:55]</div>
+    
+    <a href="https://news.google.com/rss/articles/CBMi2ANBVV95cUxQeFpPWDhUMFdhUjloREJ4Z2lzMjM5bEFUbWFWbmR2NUhsempkbEhVZ3I4Q1FVdzBXM0NKbVlEWk9fLXVCZFhSYVpQOXVkbVpXVFJYUklSMlpjNi04SWJkTHMtZ0VURmxVS3AxVWU0U1NNM1M2endmYS11TE9uODJJQ1Mwa1NkQVB3VTV5X0ZZN2gxeUxkelJTb2phYmV6Ri1OV2hqMTRjcHNSLVJjaU1mN2lrQS1FNkQtSkpEUHdCdUFDZFZJdHc3N2R1Q3dlTVdsNFd4TWtVaE9KZkpVZzhPM3lKc0Z5ZU1USFNOVDRJVW1iUHgtZUFET3lHMlc0WVA3X0otUEVVakU4Z09qdEkyNkpsTlZJTWk0Z1NyUWEtR21TSDY2UzdHZ3ZEU0pSY2JUX2RiMjdrcmstYlJJb3hRNERLTTEzX3dZcVdxY0tNMGtNQnoxVHBaNWJvUS1hUGd6RmdrUFkyeWxUOGRsemtMX2ZzdDY1dk1ONllQbUdzVzBMZExLbEJwc0xjVWpmTWk5ejNvcDFtT0U3NHBrVkl4eUlvdkx5Z0EyclFUd05hS25uRm1xTXp2LVFhZmlBQ3hPWWd6V1RhZVEzODhXamY3NXQ4OExydVJG?oc=5" target="_blank">台股站穩3萬9卻沒量？縮到4584億元「一年次低」 名師：外資散戶準備放假了</a>
+    <span class="tag tag-tw">台股量能</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[LINE TODAY · 06:14]</div>
+    
+    <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XVDZ1SFJQbmFvUHk3VnVlZ1FVaVEtUUsxTFdGZjltaXNUNDVYQ3J6OVZzVkgyT0RPeUlHRHE3bDBVUW5hTjhkWUMyTVZrWkRwVzgzeWNn?oc=5" target="_blank">外資連4買、法人買超跳增逾11倍！台股重返38K，外資空單卻再破10萬口，專家揭2027佈局</a>
+    <span class="tag tag-tw">外資動向</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[鉅亨網 · 21:12]</div>
+    
+    <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ObzNBUzY2RFBTek5lQVhCTDdicTF1aUFqZkFIZHVNb1pUZkdKMEw2My03YUFlWGhEdDQ0M2ljd1BWMU9oSlh4MHI4MA?oc=5" target="_blank">〈台股盤前要聞〉台股量縮外資終結連四買、今起新增兩檔處置股、MLCC明年首季豪約價漲幅分歧</a>
+    <span class="tag tag-tw">台股市場</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[UDN · 05:08]</div>
+    
+    <a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE5EWEZsdDRJMlhZUU1hS1FCLXM1d0x4WjljZzUweHZtYW9reWNPSHhUZlJ4b2xDTGpnTFIxc2l1Z1VOVzV4dnc3dExuNVlDS3Jf0gFWQVVfeXFMTWluRE42RUxwVUJHRU9zanQteVpkTVRfQkVuVXA5YUVfOGw0MHJacUZoOUpNWXdCVW1OMU5SdFkxMWVTaGxaQ25KVmViRm5HMExPQXBlT2c?oc=5" target="_blank">外資年底轉向加碼台股 單周買超21億美元、成亞股吸金王</a>
+    <span class="tag tag-tw">外資買超</span>
+  </div>
+  
+  
+  
+  <div class="inner-divider"></div>
+  <div class="inner-header">台股產業動態</div>
+  <div class="industry-grid">
+    
+    <div>
+      <div class="industry-name">半導體製造</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:15]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971943" target="_blank">台積電傳遭勒索軟體盯上</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[自由財經 · 23:25]</div>
+        
+        <a href="https://ec.ltn.com.tw/article/breakingnews/5688484" target="_blank">美國若缺台灣晶片  GDP將減6.6個百分點</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">IC設計</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:36]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971946" target="_blank">挑戰 AI 一哥地位 Google TPU 明年投片量追平輝達 聯發科將成大贏家</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">記憶體</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:10]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971918" target="_blank">華強北記憶體報價跳水 南亞科、華邦電、威剛等後市承壓</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:08]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971928" target="_blank">韓兩巨頭 NAND 擴產減速 恐不利十銓、宇瞻等模組廠後市</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">AI伺服器/ODM</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:13]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971915" target="_blank">高階 AI 需求強勁！亞馬遜算力漲價約10% 台達電、良維等協力廠威風</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:11]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971924" target="_blank">亞馬遜算力漲價 伊雲谷、零壹、邁達特迎商機</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">網通</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[科技新報 · 00:25]</div>
+        
+        <a href="https://technews.tw/2026/12/31/accton-export-control-controversy-ends-us-bis-confirms-error/" target="_blank">智邦出口管制風波落幕，美國 BIS 確認誤列</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">Big Tech(美)</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[經濟日報 · 19:18]</div>
+        
+        <a href="https://money.udn.com/money/story/5612/9971916" target="_blank">Google 遭駭 AI 廠陷信任危機 台系相關概念股全面走強</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+
+<!-- 美股 & 總經 -->
+
+
+<div class="card">
+  <div class="section-title purple">美股 &amp; 總經</div>
+  
+  <div class="inner-header">整體動態</div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[MarketWatch · 19:42]</div>
+    
+    <a href="https://www.marketwatch.com/story/how-far-is-the-fed-willing-to-go-to-smother-inflation-meeting-minutes-may-offer-more-clues-about-the-december-vote-and-the-next-one-494a11a5?mod=mw_rss_topstories" target="_blank">Fed officials backed more aggressive rate hikes in 2027 after inflation fight 'stalled'</a>
+    <span class="tag tag-us">聯準會政策</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[MarketWatch · 19:41]</div>
+    
+    <a href="https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories" target="_blank">The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here's how stocks have typically performed.</a>
+    <span class="tag tag-us">美債殖利率</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[NYT Business · 19:49]</div>
+    
+    <a href="https://www.nytimes.com/2026/12/30/business/economy/inflation-fed-rates.html" target="_blank">Fed Officials Said Progress on Taming Inflation Had 'Stalled'</a>
+    <span class="tag tag-us">通膨進展</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[Fed官方 · 19:00]</div>
+    
+    <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm" target="_blank">Minutes of the Federal Open Market Committee, December 8-9, 2026</a>
+    <span class="tag tag-us">Fed會議紀錄</span>
+  </div>
+  
+  <div class="news-item">
+    
+    <div class="news-meta">[CNBC · 19:47]</div>
+    
+    <a href="https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html" target="_blank">Prediction market traders are split on rate outlook for 2027</a>
+    <span class="tag tag-us">利率預期</span>
+  </div>
+  
+  
+  
+  <div class="inner-divider"></div>
+  <div class="inner-header">美股產業動態</div>
+  <div class="industry-grid">
+    
+    <div>
+      <div class="industry-name">半導體(美)</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[科技新報 · 00:15]</div>
+        
+        <a href="https://technews.tw/2026/12/31/sk-hynix-to-buy-6-9-billion-worth-of-duv-chipmaking-tools-from-asml/" target="_blank">SK 海力士砸 69 億美元採購艾司摩爾 DUV 設備，2 年內分批交付</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[科技新報 · 00:00]</div>
+        
+        <a href="https://technews.tw/2026/12/31/japans-rapidus-taps-nvidia-to-speed-up-chipmaking/" target="_blank">Rapidus 攜手 NVIDIA 布局 AI 晶圓廠，日本半導體復興尋求新突破</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">Big Tech(美)</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[CNBC · 00:24]</div>
+        
+        <a href="https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html" target="_blank">Google says the Gemini hack was material. It hasn't said why</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[CNBC · 10:31]</div>
+        
+        <a href="https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html" target="_blank">Claude Desktop privacy backlash tests Anthropic's safety pitch</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[NYT Business · 18:35]</div>
+        
+        <a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html" target="_blank">How Elon Musk Copied Anthropic's A.I. and Got Caught</a>
+      </div>
+      
+    </div>
+    
+    <div>
+      <div class="industry-name">軟體/AI(美)</div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[Wired · 11:00]</div>
+        
+        <a href="https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/" target="_blank">AI Agents Are Destroying Online Privacy in Entirely New Ways</a>
+      </div>
+      
+      <div class="news-item">
+        
+        <div class="news-meta">[Bloomberg Tech · 11:00]</div>
+        
+        <a href="https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography" target="_blank">AI Warnings Trigger a Push to Replace World's Cryptography</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+
+<!-- 個股焦點 -->
+
+<div class="card">
+  <div class="section-title amber">個股焦點</div>
+  
+  <div class="inner-header">熱門話題股</div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">台積電 (2330)</div>
+    <div class="hot-reason">傳遭勒索軟體盯上，AI 安全危機升溫，半導體國安地位再受聚焦</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971943" target="_blank">台積電傳遭勒索軟體盯上</a>
+      </div>
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://ec.ltn.com.tw/article/breakingnews/5688484" target="_blank">美國若缺台灣晶片  GDP將減6.6個百分點</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">聯陽 (3014)</div>
+    <div class="hot-reason">昨日漲幅最大 +10%，資安需求升溫帶動晶片類廠商</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971916" target="_blank">Google 遭駭 AI 廠陷信任危機 台系相關概念股全面走強</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">中華資安 (7765)</div>
+    <div class="hot-reason">昨日漲 9.90%，Google Gemini 被駭事件帶動資安股全面走強</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971919" target="_blank">AI 大廠後院失火 民眾三招自保 把漏洞補起來</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">台達電 (2308)</div>
+    <div class="hot-reason">亞馬遜算力漲價帶動 AI 協力廠商機，台達電列名受惠廠商</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971915" target="_blank">高階 AI 需求強勁！亞馬遜算力漲價約10% 台達電、良維等協力廠威風</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">南亞科 (2413)</div>
+    <div class="hot-reason">華強北記憶體報價跳水，NAND 廠商面臨下行壓力</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971918" target="_blank">華強北記憶體報價跳水 南亞科、華邦電、威剛等後市承壓</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">聯發科 (2454)</div>
+    <div class="hot-reason">Google TPU 投片量追平輝達，聯發科成為大贏家，AI 競爭格局轉變</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://money.udn.com/money/story/5612/9971946" target="_blank">挑戰 AI 一哥地位 Google TPU 明年投片量追平輝達 聯發科將成大贏家</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">NVIDIA (NVDA)</div>
+    <div class="hot-reason">美股昨日跌 2.46%，AI 晶片龍頭地位面臨挑戰，Google TPU 威脅升溫</div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">Cloudflare (NET)</div>
+    <div class="hot-reason">美股昨日漲 4.90%，資安需求升溫、AI 安全事件頻發帶動網安類股</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories" target="_blank">Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the 'tip of the iceberg'</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="hot-stock">
+    <div class="hot-company">Palantir (PLTR)</div>
+    <div class="hot-reason">美股昨日漲 2.11%，五角大廈 AI 收入 2027 年預期翻倍，防務 AI 訂單升溫</div>
+    
+    <div class="hot-news">
+      
+      <div class="hot-news-row">
+        <span class="hot-news-arrow">↳</span>
+        <a href="https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories" target="_blank">Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says</a>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  
+  
+  <div class="inner-divider"></div>
+  <div class="inner-header">潛力關注股</div>
+  
+  <div class="radar-item">
+    <div class="radar-company">台灣半導體產業 (政策面)</div>
+    <div class="radar-reason">張善政籲制定《晶片國安法》、檢討能源政策，台灣晶片國安地位升溫，政策支持力度增強</div>
+    <div class="radar-basis">
+      依據：<a href="https://news.google.com/rss/articles/CBMimwNBVV95cUxPSHhnazZkOFFIQkFwcDBDQzhCOU1PWndEQnlUTU5MMG9nV2JYU1QweHgzUGxoWjJpS0VCbWhfYkVzZFQtZWhObXluNlIyVFBLU3ZCZUoyaXFFUy1LVDg4X3NfWlBfWnc2bDBMTFMtd0VsOHhFQnVTRVVBanhRd0hYYkU0WXJubzB2OUpFZERBeEhET0ZJcXhRZVBaY0thQkVKRk84eEF0S281Zk1VSmg2U2xPdzhqdkJ2OW95UGprSmF3U3VLbkNuWTdYcHp4cVctbFRaYmFVeEpuaWdlM3lNb0I4czVWU3ZEdlcwZk1pVDg1RVpMbnAzeTVMLWpEc21Sa3hCZmE2QWhmQzNNLVhxYl80Qy1pTUhtbzFRNXhEY1dwaWxLZ3BJQ0s2ZnhhUFVGQS1qRERnbzdmQndZUmtXOU1DaU9mSHpqZ2VEb2JLYzRJUUszNU9ZS3Q1MmlDZFNpVFFwZTBUcDZySDJ2MDRWMDZ4M0FuOGQzaTRCWC1zbFdaNC1qZnVNejFleXNkMzZHZDdXUnRtcHowOUk?oc=5" target="_blank" style="color:var(--blue-link);text-decoration:none;">張善政喊話國家制定晶片國安法、美國新晶片法案衝擊評估</a>
+    </div>
+  </div>
+  
+  <div class="radar-item">
+    <div class="radar-company">全聯 (PX)</div>
+    <div class="radar-reason">竹北最大複合店農曆年前開幕，電子標籤明年底拚半數門市導入，零售升級持續推進</div>
+    <div class="radar-basis">
+      依據：<a href="https://money.udn.com/money/story/5612/9972077" target="_blank" style="color:var(--blue-link);text-decoration:none;">全聯竹北複合店開幕、電子標籤導入計畫</a>
+    </div>
+  </div>
+  
+  <div class="radar-item">
+    <div class="radar-company">美國科技股 (Meta、SpaceX 關聯企業)</div>
+    <div class="radar-reason">SpaceX 被控暗中用 Anthropic AI 訓練 Grok，AI 廠商間的信任與合作協議面臨考驗</div>
+    <div class="radar-basis">
+      依據：<a href="https://ec.ltn.com.tw/article/breakingnews/5688505" target="_blank" style="color:var(--blue-link);text-decoration:none;">紐時報導 SpaceX 使用 Anthropic 模型訓練 Grok</a>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+<!-- 本週關注 -->
+
+
+<div class="footer">由 Claude Haiku 自動生成 &nbsp;·&nbsp; TWSE + yfinance + RSS + Finnhub &nbsp;·&nbsp; 2026年12月31日</div>
+</body>
+</html>
